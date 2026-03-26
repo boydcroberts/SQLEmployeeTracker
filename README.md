@@ -1,31 +1,30 @@
 # SQL Employee Tracker
 
-![Node.js](https://img.shields.io/badge/Node.js-339933?style=flat&logo=nodedotjs&logoColor=white)
-![MySQL](https://img.shields.io/badge/MySQL-4479A1?style=flat&logo=mysql&logoColor=white)
-![Inquirer](https://img.shields.io/badge/Inquirer-CLI-blue?style=flat)
-![JavaScript](https://img.shields.io/badge/JavaScript-ES6-F7DF1E?style=flat&logo=javascript&logoColor=black)
+![Node.js](https://img.shields.io/badge/Node.js-Runtime-339933?style=flat&logo=node.js&logoColor=white)
+![MySQL](https://img.shields.io/badge/MySQL-Database-4479A1?style=flat&logo=mysql&logoColor=white)
+![Inquirer](https://img.shields.io/badge/Inquirer-CLI-green?style=flat)
 ![License](https://img.shields.io/badge/License-ISC-blue?style=flat)
 
 ## About
 
-A command-line application to manage a company's employee database using Node.js, Inquirer, and MySQL. View and manage departments, roles, and employees through an interactive terminal interface with formatted table output.
+A command-line application for managing a company employee database built with Node.js, Inquirer, and MySQL. Allows business owners to view and manage departments, roles, and employees through an interactive terminal interface.
 
 ## Features
 
-- View all departments, roles, and employees
-- Add new departments, roles, and employees
-- Update employee roles
-- Interactive CLI prompts with Inquirer
-- Formatted table output with console.table
-- MySQL database with schema and seed files
-- Environment variable configuration with dotenv
+- **View All** — Display departments, roles, and employees in formatted tables
+- **Add Records** — Create new departments, roles, and employees
+- **Update Roles** — Change an employee's role assignment
+- **Manager View** — View employees grouped by their manager
+- **Department Budget** — Calculate total utilized budget per department
+- **Interactive CLI** — Inquirer-driven menu navigation
+- **Formatted Output** — console.table for clean terminal display
 
 ## Tech Stack
 
-| Layer | Technology |
-|-------|------------|
+| Category | Technology |
+|----------|------------|
 | Runtime | Node.js |
-| Database | MySQL, mysql2 |
+| Database | MySQL |
 | CLI | Inquirer |
 | Display | console.table |
 | Config | dotenv |
@@ -40,68 +39,28 @@ cd SQLEmployeeTracker
 # Install dependencies
 npm install
 
-# Set up the database (in MySQL CLI)
-# SOURCE db/schema.sql;
-# SOURCE db/seeds.sql;
+# Set up environment variables
+# Create .env with DB_NAME, DB_USER, DB_PASSWORD
 
-# Start the application
-npm start
+# Create and seed the database
+mysql -u root -p < db/schema.sql
+mysql -u root -p < db/seeds.sql
+
+# Run the application
+node index.js
 ```
 
 ## Project Structure
 
 ```
 SQLEmployeeTracker/
-├── db/
-├── lib/
-├── index.js
+├── assets/images/  # Demo screenshots
+├── db/             # Schema and seed SQL files
+├── lib/            # Query and prompt modules
+├── index.js        # Application entry point
 └── package.json
 ```
 
 ---
 
-> Built by [coleyrockin](https://github.com/coleyrockin)# SQLEmployeeTracker
-Command-line application from scratch to manage a company's employee database, using Node.js, Inquirer, and MySQL.
-
-## Description
-* Functional application.
-* GitHub repository with a unique name and a README describing the project.
-* The command-line application should allow users to:
-    * Add Departments, Roles, Employees
-    * View Departments, Roles, Employees
-    * Update Employee Roles
-
-## User Story
-```
-As a business owner
-I want to be able to view and manage the departments, roles, and employees in my company.
-```
-- [Link to video use of application](https://drive.google.com/file/d/1Rn51DRToBUI3DgCbsF98dnD_fNDQK9VN/view)
-
-### Tech
-- Inquirer
-- MySQL2
-- Console.table
-- Javascript
-- Node.js
-- Dotenv
-
-### Installation
-1. Clone from GitHub
-2. Open project directory, then npm install to install all required dependencies
-
-### Usage
-1. Install npm init -y
-2. Npm i inquirer mysql2 console.table dotenv
-3. Make sure to SOURCE schema.sql, and seeds.sql files in mySQL command line before running index.js so that tables render correctly.
-4. Run "node index.js" or "npm start"
-5. Run through prompts/menu as required
-
-### Screenshot
-![img](./assets/images/SQLtracker.png)
-
-### Contact or questions
-[Coleyrockin Github](https://github.com/coleyrockin)
-
-[Coleyrockin@aol.com](mailto:coleyrockin@aol.com)
-
+Built by [Boyd Roberts](https://github.com/coleyrockin)
