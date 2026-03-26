@@ -1,4 +1,66 @@
-# SQLEmployeeTracker
+# SQL Employee Tracker
+
+![Node.js](https://img.shields.io/badge/Node.js-339933?style=flat&logo=nodedotjs&logoColor=white)
+![MySQL](https://img.shields.io/badge/MySQL-4479A1?style=flat&logo=mysql&logoColor=white)
+![Inquirer](https://img.shields.io/badge/Inquirer-CLI-blue?style=flat)
+![JavaScript](https://img.shields.io/badge/JavaScript-ES6-F7DF1E?style=flat&logo=javascript&logoColor=black)
+![License](https://img.shields.io/badge/License-ISC-blue?style=flat)
+
+## About
+
+A command-line application to manage a company's employee database using Node.js, Inquirer, and MySQL. View and manage departments, roles, and employees through an interactive terminal interface with formatted table output.
+
+## Features
+
+- View all departments, roles, and employees
+- Add new departments, roles, and employees
+- Update employee roles
+- Interactive CLI prompts with Inquirer
+- Formatted table output with console.table
+- MySQL database with schema and seed files
+- Environment variable configuration with dotenv
+
+## Tech Stack
+
+| Layer | Technology |
+|-------|------------|
+| Runtime | Node.js |
+| Database | MySQL, mysql2 |
+| CLI | Inquirer |
+| Display | console.table |
+| Config | dotenv |
+
+## Getting Started
+
+```bash
+# Clone the repository
+git clone https://github.com/coleyrockin/SQLEmployeeTracker.git
+cd SQLEmployeeTracker
+
+# Install dependencies
+npm install
+
+# Set up the database (in MySQL CLI)
+# SOURCE db/schema.sql;
+# SOURCE db/seeds.sql;
+
+# Start the application
+npm start
+```
+
+## Project Structure
+
+```
+SQLEmployeeTracker/
+├── db/
+├── lib/
+├── index.js
+└── package.json
+```
+
+---
+
+> Built by [coleyrockin](https://github.com/coleyrockin)# SQLEmployeeTracker
 Command-line application from scratch to manage a company's employee database, using Node.js, Inquirer, and MySQL.
 
 ## Description
