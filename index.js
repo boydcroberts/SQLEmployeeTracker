@@ -1,6 +1,5 @@
 const { handlers } = require("./lib")
 const inquirer = require("inquirer")
-const cTable = require('console.table');
 
 const initializeApp = async () => {
   const openingChoices = [
