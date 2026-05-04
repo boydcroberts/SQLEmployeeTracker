@@ -12,13 +12,23 @@
     "type": "git",
     "url": "git+https://github.com/coleyrockin/SQLEmployeeTracker.git"
   },
-  "author": "",
+  "author": "coleyrockin",
   "license": "ISC",
   "bugs": {
     "url": "https://github.com/coleyrockin/SQLEmployeeTracker/issues"
   },
   "homepage": "https://github.com/coleyrockin/SQLEmployeeTracker#readme",
-  "keywords": [],
+  "keywords": [
+    "cli",
+    "mysql",
+    "node",
+    "inquirer",
+    "employee-management",
+    "sql"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
   "dependencies": {
     "dotenv": "^16.6.1",
     "inquirer": "^8.2.7",

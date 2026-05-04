@@ -7,27 +7,56 @@
 
 ## About
 
-A command-line application for managing a company employee database built with Node.js, Inquirer, and MySQL. Allows business owners to view and manage departments, roles, and employees through an interactive terminal interface.
+A Node.js command-line tool for managing a company's departments, roles, and employees against a MySQL database. Built to demonstrate parameterized SQL, schema design with cascading foreign keys, and a small but well-structured CLI architecture.
+
+## User Story
+
+```
+As a business owner
+I want to view and manage the departments, roles, and employees in my company
+so I can keep our org structure and compensation data accurate.
+```
 
 ## Features
 
-- **View All** — Display departments, roles, and employees in formatted tables
+- **View All** — Display departments (with rolled-up budget), roles, and employees in formatted tables
 - **Add Records** — Create new departments, roles, and employees
-- **Update Roles** — Change an employee's role assignment
-- **Manager View** — View employees grouped by their manager
+- **Update** — Change a role's salary or any field on an employee
+- **Delete** — Remove departments, roles, and employees with confirmation
+- **Manager View** — Filter employees by their manager
 - **Department Budget** — Calculate total utilized budget per department
 - **Interactive CLI** — Inquirer-driven menu navigation
-- **Formatted Output** — console.table for clean terminal display
+- **Formatted Output** — `console.table` for clean terminal display
 
 ## Tech Stack
 
 | Category | Technology |
 |----------|------------|
-| Runtime | Node.js |
+| Runtime  | Node.js (>=18) |
 | Database | MySQL |
-| CLI | Inquirer |
-| Display | console.table |
-| Config | dotenv |
+| CLI      | Inquirer |
+| Display  | console.table |
+| Config   | dotenv |
+
+## Demo
+
+[Video walkthrough](https://drive.google.com/file/d/1Rn51DRToBUI3DgCbsF98dnD_fNDQK9VN/view)
+
+![Screenshot of the CLI](./assets/images/SQLtracker.png)
+
+### Example output
+
+```
+? What would you like to do? View all departments
+
+┌─────────┬────┬─────────────┬───────────────────────┐
+│ (index) │ id │    name     │ total_utilized_budget │
+├─────────┼────┼─────────────┼───────────────────────┤
+│    0    │ 1  │   'CEO'     │       1200000         │
+│    1    │ 2  │  'Sales'    │        115000         │
+│    2    │ 3  │'Engineering'│        150000         │
+└─────────┴────┴─────────────┴───────────────────────┘
+```
 
 ## Getting Started
 
@@ -39,27 +68,46 @@ cd SQLEmployeeTracker
 # Install dependencies
 npm install
 
-# Set up environment variables
-# Create .env with DB_NAME, DB_USER, DB_PASSWORD
+# Configure environment
+cp .env.example .env
+# Edit .env with your MySQL credentials. Use a least-privilege MySQL
+# user for this app — do not use root.
 
 # Create and seed the database
-mysql -u root -p < db/schema.sql
-mysql -u root -p < db/seeds.sql
+npm run seed
+# (or SOURCE db/schema.sql and db/seeds.sql manually in the MySQL CLI)
 
 # Run the application
-node index.js
+npm start
 ```
+
+> **Note on cascades:** the schema uses `ON DELETE CASCADE` on `roles → departments` and `employees → roles`. Deleting a department also removes its roles and the employees who held those roles. Deleting a manager sets their reports' `manager_id` to NULL.
 
 ## Project Structure
 
 ```
 SQLEmployeeTracker/
-├── assets/images/  # Demo screenshots
-├── db/             # Schema and seed SQL files
-├── lib/            # Query and prompt modules
-├── index.js        # Application entry point
+├── .github/workflows/  # CI: runs npm test on push/PR
+├── assets/images/      # Demo screenshots
+├── db/                 # Schema, seeds, and connection module
+├── lib/                # Handlers, prompts, and parameterized queries
+├── test/               # Security and behavior tests
+├── index.js            # Application entry point
 └── package.json
 ```
+
+## Tests
+
+```
+npm test
+```
+
+Covers SQL-injection resistance, integer-coercion edge cases, and confirmation behavior on deletes.
+
+## Contact
+
+- GitHub: [coleyrockin](https://github.com/coleyrockin)
+- Email: [coleyrockin@aol.com](mailto:coleyrockin@aol.com)
 
 ---
 
